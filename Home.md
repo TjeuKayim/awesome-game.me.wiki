@@ -41,18 +41,28 @@ De koppeling van deze extensies hebben we zelf geschreven. Ook hebben we zelf ee
 ## Initiatie
 In `__init__.py` wordt de server gestart en wordt alle code geïmporteerd. De code voor elk spel is gescheiden in een eigen map. De games worden geladen in `games/__init__.py`. Uit elke map wordt de `Game`-klasse opgehaald en aan de array `Games` toegevoegd. Die klasse bevat de attribuut `game_info`, waarin o.a. de naam van de game, de url en een beschrijving van het spel staan.
 Elke game moet ook een keer de functie `game_over()` aanroepen, maar elke variant van Pong heeft een ander doel.
-```python
-from awesome_game.game_framework import Game_super
-class Game(Game_super):
-    game_info = {
-      'naam_spel' : 'Pong 1',
-      'omschrijving' : '...',
-      'url' : 'pong1',
-    }
-    (...)
-```
 
 Vervolgens word voor elke game de *metaclass* `New_Game` getriggerd, die wat variabelen initialiseert en een URL aanmaakt. Ook definieert hij *WebSocket Handlers* die luisteren op een eigen namespace.
 
 ## WebSocket verbinding
 Met JavaScript wordt er een verbinding gemaakt met de server via het protocol 'WebSocket'. Iemand wordt eerst op de wachtlijst gezet: `Game.waiting_users`. Wanneer een andere speler hetzelfde spel wil spelen, worden ze gekoppeld. Er wordt dan een room aangemaakt met de twee spelers: een instance van de `Game`-klasse. Ook komt er een pointer naar de instance in de array `room`, en de spelers worden in de array `user_room` geplaatst.
+
+## Een nieuwe variant toevoegen
+Dit framework is zo ontworpen dat er erg makkelijk nieuwe varianten kunnen worden gemaakt. Een stappenplan voor een nieuwe game variant:
+- Maak een nieuwe map aan in `./awesome_game/games` (de mapnaam mag **geen streepjes** bevatten, wel underscores)
+- Plaats een (animated) gif in de map met de naam `linkfoto.gif` voor op de homepagina
+- Kopiëer deze Python code in een bestand genaamd `server.py`, en vul de `game_info` aan.
+  ```python
+  from awesome_game.game_framework import Game_super
+  class Game(Game_super):
+      game_info = {
+        'naam_spel' : '',
+        'omschrijving' : '',
+        'url' : '',
+      }
+      (...)
+  ```
+- Verzin wanneer het spel moet eindigen, en zorg ervoor dat dan de functie `game_over()` dan wordt aangeroepen.
+- Andere aanpassingen zijn ook mogelijk, bijvoorbeeld een andere puntentelling of een singleplayer modus.
+
+Veel succes ermee!

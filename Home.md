@@ -5,6 +5,8 @@ De backend van AwesomeGame.me maakt gebruik van het framework [Flask](http://fla
 - [flask-dance](http://pythonhosted.org/Flask-Dance/), voor de Google-authenticatie
 - [flask-sqlalchemy](http://flask-sqlalchemy.pocoo.org), als database
 
+Voor de Javascript van Pong hebben we verder gebouwd op deze code: http://codeincomplete.com/games/pong/.
+
 De koppeling van deze extensies hebben we zelf geschreven. Ook hebben we zelf een generiek framework ontwikkeld voor variaties op het spel Pong. In deze documentatie wordt uitgelegd hoe onze site werkt.
 
 ## De mapstructuur

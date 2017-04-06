@@ -50,7 +50,7 @@ Vervolgens word voor elke game de *metaclass* `New_Game` getriggerd, die wat var
 Met JavaScript wordt er een verbinding gemaakt met de server via het protocol 'WebSocket'. Iemand wordt eerst op de wachtlijst gezet: `Game.waiting_users`. Wanneer een andere speler hetzelfde spel wil spelen, worden ze gekoppeld. Er wordt dan een room aangemaakt met de twee spelers: een instance van de `Game`-klasse. Ook komt er een pointer naar de instance in de array `room`, en de spelers worden in de array `user_room` geplaatst.
 
 ## Een nieuwe variant toevoegen
-Dit framework is zo ontworpen dat er erg makkelijk nieuwe varianten kunnen worden gemaakt. Een stappenplan voor het maken van een nieuwe game variant:
+Dit framework is zo ontworpen dat er erg makkelijk nieuwe varianten kunnen worden gemaakt. Een stappenplan hiervoor:
 - Maak een nieuwe map aan in `./awesome_game/games` (de mapnaam mag **geen streepjes** bevatten, wel underscores)
 - Plaats een (animated) gif in de map met de naam `linkfoto.gif` voor op de homepagina
 - Kopiëer deze Python code in een bestand genaamd `server.py`, en vul de `game_info` aan.
